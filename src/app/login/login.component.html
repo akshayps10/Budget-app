@@ -1,0 +1,88 @@
+<div class="container-fluid g-0 min-vh-100 bg-white">
+    <div class="row g-0 min-vh-100">
+        <!-- Left Side - Image -->
+        <!-- d-none on mobile (xs to md), d-lg-block on large screens. 
+             User asked for mobile responsive. Usually large images hide or shrink. 
+             We'll hide it on screens smaller than large to focus on login form. -->
+        <div class="col-lg-6 d-none d-lg-block position-relative bg-light">
+            <div class="position-absolute top-0 start-0 p-5 mt-2 ms-3 z-3">
+                <h1 class="fw-bold text-dark m-0" style="font-size: 32px; letter-spacing: -0.5px;">Budget</h1>
+            </div>
+            <!-- User's uploaded image -->
+            <img src="Screenshot 2026-01-08 200218.png" alt="Budget Login"
+                class="w-100 h-100 object-fit-cover position-absolute top-0 start-0">
+        </div>
+
+        <!-- Right Side - Login Form -->
+        <div class="col-lg-6 col-12 d-flex flex-column bg-white">
+            <!-- Header (Help & Lang) -->
+            <div class="d-flex justify-content-center justify-content-lg-end align-items-center p-4 gap-3">
+                <span class="text-dark small fw-medium">Having Trouble? <a href="#"
+                        class="text-dark fw-bold text-decoration-none">Get Help</a></span>
+                <div class="border rounded px-3 py-1 d-flex align-items-center gap-2 cursor-pointer bg-white">
+                    <img src="https://flagcdn.com/w20/gb.png" width="20" alt="English">
+                    <span class="small fw-medium text-dark">Eng <i class="bi bi-chevron-down ms-1"
+                            style="font-size: 10px;"></i></span>
+                </div>
+            </div>
+
+            <!-- Form Container -->
+            <div class="flex-grow-1 d-flex flex-column justify-content-center px-4 px-md-5 mx-auto w-100 mt-4 mt-lg-0"
+                style="max-width: 540px;">
+                <div class="mb-5 text-center text-lg-start">
+                    <h2 class="fw-bold text-dark mb-2" style="font-size: 28px;">Login to Budget</h2>
+                    <p class="text-secondary small mb-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+                </div>
+
+                <form (ngSubmit)="onLogin()">
+                    <!-- Email Input with Floating Label -->
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control rounded-2 border-secondary-subtle" id="emailInput"
+                            placeholder="name@example.com" [(ngModel)]="email" name="email"
+                            value="johnsamuel1992@gmail.com">
+                        <label for="emailInput" class="text-secondary opacity-75">Email</label>
+                    </div>
+
+                    <!-- Password Input with Floating Label -->
+                    <div class="position-relative mb-4">
+                        <div class="form-floating">
+                            <input [type]="showPassword ? 'text' : 'password'"
+                                class="form-control rounded-2 border-secondary-subtle" id="passwordInput"
+                                placeholder="Password" [(ngModel)]="password" name="password">
+                            <label for="passwordInput" class="text-secondary opacity-75">Password</label>
+                        </div>
+                        <button type="button"
+                            class="btn btn-link text-dark text-decoration-none position-absolute top-50 end-0 translate-middle-y me-3 fw-bold small"
+                            (click)="togglePassword()" style="font-size: 13px; z-index: 5;">
+                            {{ showPassword ? 'Hide' : 'Show' }}
+                        </button>
+                    </div>
+
+                    <!-- Remember & Forgot -->
+                    <div
+                        class="d-flex flex-column flex-sm-row justify-content-between align-items-center mb-5 gap-3 gap-sm-0">
+                        <div class="form-check d-flex align-items-center gap-2">
+                            <input class="form-check-input rounded-1 border-secondary" type="checkbox" id="rememberMe"
+                                [(ngModel)]="rememberMe" name="rememberMe" style="width: 1.1em; height: 1.1em;">
+                            <label class="form-check-label small fw-medium text-dark pt-1" for="rememberMe">
+                                Keep me logged in
+                            </label>
+                        </div>
+                        <a href="#" class="text-dark fw-medium small text-decoration-none">Forgot password?</a>
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit" class="btn btn-primary w-100 py-3 fw-medium mb-4 rounded-3"
+                        style="background-color: #0066ff; border-color: #0066ff;">
+                        Login
+                    </button>
+
+                    <!-- Create Account -->
+                    <div class="text-center">
+                        <a href="#" class="text-dark fw-medium small text-decoration-none">Create New Account?</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

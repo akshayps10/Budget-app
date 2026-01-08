@@ -1,0 +1,206 @@
+<div class="d-flex w-100 min-vh-100 bg-light">
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" type="button" (click)="toggleSidebar()">
+        <i class="bi bi-list fs-4"></i>
+    </button>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" [class.show]="sidebarOpen" (click)="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column flex-shrink-0 p-4 bg-white border-end position-fixed start-0 bottom-0 top-0 overflow-y-auto"
+        [class.show]="sidebarOpen">
+        <div class="mb-5 px-2">
+            <h2 class="fw-bold m-0 text-dark" style="letter-spacing: -0.5px;">Budget</h2>
+        </div>
+
+        <nav class="nav nav-pills flex-column mb-auto gap-2">
+            <a href="#"
+                class="nav-link active d-flex align-items-center fw-semibold text-dark bg-transparent px-3 py-2">
+                <i class="bi bi-grid-fill fs-5 me-3"></i>
+                <span>Dashboard</span>
+            </a>
+        </nav>
+
+        <!-- User Profile -->
+        <div class="sidebar-footer mt-auto">
+            <div class="d-flex align-items-center p-2 mb-4 bg-light rounded-pill pe-3">
+                <div class="flex-shrink-0" style="width: 40px; height: 40px;">
+                    <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="User"
+                        class="rounded-circle w-100 h-100 object-fit-cover">
+                </div>
+                <div class="flex-grow-1 ms-3 overflow-hidden">
+                    <div class="fw-bold text-dark text-truncate" style="font-size: 14px; line-height: 1.2;">Catherine
+                    </div>
+                    <div class="text-secondary text-truncate" style="font-size: 12px;">+91 9876543210</div>
+                </div>
+            </div>
+
+            <button (click)="onLogout()"
+                class="btn btn-link link-secondary text-decoration-none d-flex align-items-center w-100 p-2 ps-3 fw-medium custom-logout-hover">
+                <i class="bi bi-box-arrow-right fs-5 me-2"></i>
+                <span style="font-size: 14px;">Log Out</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-content-wrapper flex-grow-1">
+        <div class="p-3 p-md-4 p-lg-5">
+            <!-- Header -->
+            <div class="mb-4 mb-lg-5">
+                <h1 class="h2 fw-bold text-dark mb-2" style="font-size: 32px; letter-spacing: -0.5px;">Dashboard</h1>
+                <p class="text-secondary mb-0" style="font-size: 15px;">Lorem ipsum dolor sit amet, consectetur
+                    adipiscing elit</p>
+            </div>
+
+            <!-- Alert -->
+            <div class="custom-dashboard-alert shadow-sm mb-5" role="alert">
+                <i class="bi bi-info-circle-fill fs-5 text-warning me-2"></i>
+                <div class="alert-text-container">
+                    <span>You Have <strong>32 Support Request Pending for Response</strong></span>
+                    <a href="#" class="view-link ms-1">View</a>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row g-4 mb-5">
+                <div class="col-xl-3 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm text-white stat-card-blue" style="border-radius: 12px;">
+                        <div class="card-body p-4 d-flex flex-column justify-content-between"
+                            style="min-height: 180px;">
+                            <h6 class="card-subtitle mb-3 opacity-75 fw-medium">Total Users</h6>
+                            <h2 class="card-title fw-bold mb-4 display-6"
+                                style="font-size: 42px; letter-spacing: -1px;">1,567</h2>
+                            <div class="d-flex align-items-center gap-2">
+                                <span
+                                    class="badge bg-white text-dark rounded-pill px-2 py-1 fw-bold d-flex align-items-center">
+                                    2.36% <i class="bi bi-arrow-up-short"></i>
+                                </span>
+                                <span class="small opacity-75">Since last month</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm text-white stat-card-green" style="border-radius: 12px;">
+                        <div class="card-body p-4 d-flex flex-column justify-content-between"
+                            style="min-height: 180px;">
+                            <h6 class="card-subtitle mb-3 opacity-75 fw-medium">Savings Account</h6>
+                            <h2 class="card-title fw-bold mb-4 display-6"
+                                style="font-size: 42px; letter-spacing: -1px;">1,500</h2>
+                            <div class="d-flex align-items-center gap-2">
+                                <span
+                                    class="badge bg-white text-dark rounded-pill px-2 py-1 fw-bold d-flex align-items-center">
+                                    2.36% <i class="bi bi-arrow-up-short"></i>
+                                </span>
+                                <span class="small opacity-75">Since last month</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm text-white stat-card-blue" style="border-radius: 12px;">
+                        <div class="card-body p-4 d-flex flex-column justify-content-between"
+                            style="min-height: 180px;">
+                            <h6 class="card-subtitle mb-3 opacity-75 fw-medium">Savings Account</h6>
+                            <h2 class="card-title fw-bold mb-4 display-6"
+                                style="font-size: 42px; letter-spacing: -1px;">1,500</h2>
+                            <div class="d-flex align-items-center gap-2">
+                                <span
+                                    class="badge bg-white text-dark rounded-pill px-2 py-1 fw-bold d-flex align-items-center">
+                                    2.36% <i class="bi bi-arrow-up-short"></i>
+                                </span>
+                                <span class="small opacity-75">Since last month</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm text-white stat-card-green" style="border-radius: 12px;">
+                        <div class="card-body p-4 d-flex flex-column justify-content-between"
+                            style="min-height: 180px;">
+                            <h6 class="card-subtitle mb-3 opacity-75 fw-medium">Savings Account</h6>
+                            <h2 class="card-title fw-bold mb-4 display-6"
+                                style="font-size: 42px; letter-spacing: -1px;">1,500</h2>
+                            <div class="d-flex align-items-center gap-2">
+                                <span
+                                    class="badge bg-white text-dark rounded-pill px-2 py-1 fw-bold d-flex align-items-center">
+                                    2.36% <i class="bi bi-arrow-up-short"></i>
+                                </span>
+                                <span class="small opacity-75">Since last month</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Section -->
+            <div class="card border-0 shadow-sm custom-table-card" style="border-radius: 12px;">
+                <div class="card-body p-4">
+                    <h3 class="card-title fw-bold mb-4 text-dark h5">Recently Active Users</h3>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0 custom-bs-table">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th scope="col"
+                                        class="text-secondary text-uppercase fw-bold small border-0 py-3 ps-3">USER
+                                        ID/NAME</th>
+                                    <th scope="col" class="text-secondary text-uppercase fw-bold small border-0 py-3">
+                                        PHONE NUMBER</th>
+                                    <th scope="col" class="text-secondary text-uppercase fw-bold small border-0 py-3">
+                                        TRANSACTION CATEGORY</th>
+                                    <th scope="col" class="text-secondary text-uppercase fw-bold small border-0 py-3">
+                                        TRANSACTION AMOUNT</th>
+                                    <th scope="col" class="text-secondary text-uppercase fw-bold small border-0 py-3">
+                                        ACCOUNT TYPE</th>
+                                    <th scope="col" class="text-secondary text-uppercase fw-bold small border-0 py-3">
+                                        BALANCE AMOUNT</th>
+                                    <th scope="col" class="border-0 py-3 pe-3"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let user of users; let i = index">
+                                    <td class="ps-3 border-bottom-0 border-light-subtle py-3">
+                                        <div class="d-flex flex-column">
+                                            <span class="fw-bold text-dark">{{ user.name }}</span>
+                                            <small class="text-secondary" style="font-size: 12px;">ID {{ user.id
+                                                }}</small>
+                                        </div>
+                                    </td>
+                                    <td class="border-bottom-0 border-light-subtle py-3 text-dark">{{ user.phone }}</td>
+                                    <td class="border-bottom-0 border-light-subtle py-3">
+                                        <div class="d-flex flex-column">
+                                            <span class="text-dark fw-medium">{{ user.transactionCategory }}</span>
+                                            <small class="text-secondary" style="font-size: 12px;">{{
+                                                user.transactionType }}</small>
+                                        </div>
+                                    </td>
+                                    <td class="border-bottom-0 border-light-subtle py-3 fw-bold text-dark">${{
+                                        user.transactionAmount }}</td>
+                                    <td class="border-bottom-0 border-light-subtle py-3 text-dark">{{ user.accountType
+                                        }}</td>
+                                    <td class="border-bottom-0 border-light-subtle py-3 fw-bold text-dark">${{
+                                        user.balanceAmount }}</td>
+                                    <td class="pe-3 border-bottom-0 border-light-subtle py-3 text-end">
+                                        <a href="#" class="text-dark fw-bold text-decoration-underline small"
+                                            *ngIf="i === 1">View</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex justify-content-center mt-5 mb-3">
+                        <button class="btn btn-outline-secondary rounded-pill px-4 py-2 fw-semibold text-dark border-2"
+                            style="font-size: 14px; border-color: #dadce0;">View All</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
